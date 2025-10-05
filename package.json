@@ -2,6 +2,7 @@
 	"name": "node-ts-postgres-template",
 	"version": "1.0.0",
 	"main": "./dist/app.ts",
+	"type": "module",
 	"module": "NodeNext",
 	"scripts": {
 		"start": "node dist/server.js",
@@ -17,9 +18,16 @@
 		"@types/koa__cors": "^5.0.0",
 		"@types/koa__router": "^12.0.4",
 		"@types/koa-bodyparser": "^4.3.12",
+		"@typescript-eslint/eslint-plugin": "^8.45.0",
+		"@typescript-eslint/parser": "^8.45.0",
+		"eslint": "^9.37.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-import": "^2.32.0",
 		"nodemon": "^3.1.10",
+		"prettier": "^3.6.2",
 		"tsx": "^4.20.6",
-		"typescript": "^5.8.3"
+		"typescript": "^5.8.3",
+		"typescript-eslint": "^8.45.0"
 	},
 	"dependencies": {
 		"@koa/cors": "^5.0.0",

@@ -10,10 +10,9 @@ dotenv.config()
 
 const app = new Koa()
 const router = new Router()
-
 const server = http.createServer(app.callback())
 
-app.use(koaHelmet())
+app.use(koaHelmet.default())
 app.use(cors())
 app.use(bodyParser())
 
