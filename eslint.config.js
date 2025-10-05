@@ -1,6 +1,5 @@
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
-import prettier from 'eslint-config-prettier'
 import importPlugin from 'eslint-plugin-import'
 import globals from 'globals'
 import path from 'path'
