@@ -1,21 +1,19 @@
 {
 	"compilerOptions": {
-		"target": "es2022",
-		"module": "NodeNext",
-		"outDir": "dist",
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 		"strict": true,
 		"esModuleInterop": true,
 		"allowSyntheticDefaultImports": true,
-		"moduleResolution": "NodeNext",
 		"isolatedModules": true,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"baseUrl": ".",
 		"paths": {
-			"@/*": [
-				"src/*"
-			]
-		}
+			"@/*": [ "src/*" ]
+		},
+		"outDir": "dist"
 	},
 	"include": [ "src" ]
 }

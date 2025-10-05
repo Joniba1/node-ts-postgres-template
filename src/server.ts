@@ -6,13 +6,18 @@ import Koa from 'koa'
 import bodyParser from 'koa-bodyparser'
 import koaHelmet from 'koa-helmet'
 
+import { errorLoggerMiddleware, loggerMiddleware } from './middlewares/logger.middlware.js'
+
 dotenv.config()
 
 const app = new Koa()
 const router = new Router()
 const server = http.createServer(app.callback())
 
-app.use(koaHelmet.default())
+app.use(errorLoggerMiddleware)
+app.use(loggerMiddleware)
+
+app.use(koaHelmet())
 app.use(cors())
 app.use(bodyParser())
 

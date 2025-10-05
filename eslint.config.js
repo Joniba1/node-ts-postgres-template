@@ -27,21 +27,12 @@ export default [
 			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
 			'@typescript-eslint/no-floating-promises': 'error',
 			'@typescript-eslint/consistent-type-imports': ['warn', { prefer: 'type-imports' }],
-
-			'import/order': [
+			'padding-line-between-statements': [
 				'warn',
-				{
-					groups: [['builtin', 'external'], 'internal', ['parent', 'sibling', 'index']],
-					'newlines-between': 'always',
-					alphabetize: { order: 'asc', caseInsensitive: true },
-					pathGroups: [
-						{
-							pattern: '@/**',
-							group: 'internal',
-						},
-					],
-					pathGroupsExcludedImportTypes: ['builtin', 'external'],
-				},
+				{ blankLine: 'always', prev: 'import', next: '*' },
+				{ blankLine: 'any', prev: 'import', next: 'import' },
+				{ blankLine: 'always', prev: '*', next: 'return' },
+				{ blankLine: 'always', prev: ['block', 'block-like'], next: '*' },
 			],
 			'import/no-unresolved': 'error',
 			'import/no-duplicates': 'warn',
