@@ -2,7 +2,6 @@
 	"name": "node-ts-postgres-template",
 	"version": "1.0.0",
 	"main": "./dist/app.ts",
-	"type": "module",
 	"module": "NodeNext",
 	"scripts": {
 		"start": "node dist/server.js",
@@ -11,6 +10,7 @@
 		"migrate": "npx ts-node -r dotenv/config ./node_modules/knex/bin/cli.js migrate:latest --env development --knexfile ./src/database/knexfile.ts",
 		"seed": "npx ts-node -r dotenv/config ./node_modules/knex/bin/cli.js seed:run --env development --knexfile ./src/database/knexfile.ts",
 		"rollback": "npx ts-node -r dotenv/config ./node_modules/knex/bin/cli.js migrate:rollback --all --env development --knexfile ./src/database/knexfile.ts",
+		"make": "npx ts-node -r dotenv/config ./node_modules/knex/bin/cli.js migrate:make --env development --knexfile ./src/database/knexfile.ts",
 		"reset": "npm run rollback && npm run migrate && npm run seed"
 	},
 	"devDependencies": {

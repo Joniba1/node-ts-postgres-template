@@ -6,7 +6,8 @@ import Koa from 'koa'
 import bodyParser from 'koa-bodyparser'
 import koaHelmet from 'koa-helmet'
 
-import { errorLoggerMiddleware, loggerMiddleware } from './middlewares/logger.middlware.js'
+import { errorLoggerMiddleware, loggerMiddleware } from '@/middlewares/logger.middlware'
+import { testConnection } from '@/utils/db'
 
 dotenv.config()
 
@@ -20,6 +21,8 @@ app.use(loggerMiddleware)
 app.use(koaHelmet())
 app.use(cors())
 app.use(bodyParser())
+
+testConnection()
 
 router.get('/', async (ctx) => {
 	ctx.body = { message: 'Connection Established' }
