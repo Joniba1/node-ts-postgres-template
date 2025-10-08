@@ -1,5 +1,5 @@
 import chalk from 'chalk'
-import { Context, Next } from 'koa'
+import type { Context, Next } from 'koa'
 import moment from 'moment'
 
 const formatTimestamp = () => chalk.gray(moment().format('YYYY-MM-DD HH:mm:ss'))
@@ -20,6 +20,7 @@ const formatLogLine = (level: string, ctx: Context, statusCode: number, ms?: num
 	const status = formatStatus(statusCode)
 	const ipPort = formatIpPort(ctx)
 	const timeStr = ms !== undefined ? ` - ${ms}ms` : ''
+
 	return `${timestamp} ${coloredLevel} | "${method} ${url}" ${status} ${ipPort}${timeStr}`
 }
 
@@ -62,4 +63,4 @@ class HttpError extends Error {
 	}
 }
 
-export { errorLoggerMiddleware, loggerMiddleware, HttpError }
+export { errorLoggerMiddleware, HttpError, loggerMiddleware }

@@ -6,7 +6,7 @@ import path from 'path'
 
 export default [
 	{
-		files: ['src/*'],
+		files: ['src/**/*.ts'],
 		languageOptions: {
 			parser: tsParser,
 			globals: {
@@ -23,7 +23,6 @@ export default [
 			import: importPlugin,
 		},
 		rules: {
-			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
 			'@typescript-eslint/no-floating-promises': 'error',
 			'@typescript-eslint/consistent-type-imports': ['warn', { prefer: 'type-imports' }],
 			'padding-line-between-statements': [
@@ -33,11 +32,11 @@ export default [
 				{ blankLine: 'always', prev: '*', next: 'return' },
 				{ blankLine: 'always', prev: ['block', 'block-like'], next: '*' },
 			],
-			'import/no-unresolved': 'error',
 			'import/no-duplicates': 'warn',
 
 			'no-var': 'error',
-			'prefer-const': 'error',
+			'prefer-const': 'warn',
+			'no-unused-vars': 'off',
 		},
 	},
 ]

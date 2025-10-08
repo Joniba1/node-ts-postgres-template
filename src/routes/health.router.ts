@@ -1,5 +1,5 @@
 import Router from '@koa/router'
-import { Context } from 'koa'
+import type { Context } from 'koa'
 
 import { healthController } from '@/controllers/health.controller'
 
